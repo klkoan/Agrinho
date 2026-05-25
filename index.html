@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agro Forte & Sustentável</title>
+    <style>
+        /* --- Configurações Gerais (Estilo Dark/Moderno com Tons de Verde) --- */
+        :root {
+            --bg-principal: #0d1b15;
+            --bg-card: #162e24;
+            --verde-neon: #39ff14;
+            --verde-primario: #2e7d32;
+            --verde-claro: #4caf50;
+            --texto-claro: #f0fdf4;
+            --texto-mutado: #a7f3d0;
+            --borda: #22c55e33;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-principal);
+            color: var(--texto-claro);
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* --- Interface / Layout --- */
+        header {
+            background-color: rgba(13, 27, 21, 0.95);
+            border-bottom: 1px solid var(--borda);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--verde-claro);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            color: var(--texto-claro);
+        }
+
+        .menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .menu a {
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .menu a:hover {
+            color: var(--verde-neon);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .hero-conteudo {
+            flex: 1;
+        }
+
+        .tag {
+            background: rgba(76, 175, 80, 0.1);
+            border: 1px solid var(--borda);
+            color: var(--verde-claro);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(to right, var(--verde-claro), var(--verde-neon));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--texto-mutado);
+            margin-bottom: 2rem;
+            max-width: 540px;
+        }
+
+        .btn {
+            background-color: var(--verde-primario);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+            border: 1px solid transparent;
+        }
+
+        .btn:hover {
+            background-color: var(--verde-claro);
+            box-shadow: 0 0 20px rgba(76, 175, 80, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .hero-imagem {
+            flex: 1;
+            position: relative;
+        }
+
+        .hero-imagem img {
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            border: 1px solid var(--borda);
+        }
+
+        /* --- Seções de Conteúdo --- */
+        .secao {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .secao-titulo {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .secao-titulo h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .secao-titulo p {
+            color: var(--texto-mutado);
+        }
+
+        /* Grid de Cards */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--borda);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            border-color: var(--verde-claro);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-corpo {
+            padding: 2rem;
+        }
+
+        .card-corpo h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--texto-claro);
+        }
+
+        .card-corpo p {
+            color: var(--texto-mutado);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Passos/Lista Estilizada */
+        .passos-lista {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .passo-item {
+            background-color: var(--bg-card);
+            border-left: 4px solid var(--verde-claro);
+            padding: 1.5rem;
+            border-radius: 0 12px 12px 0;
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+        }
+
+        .passo-numero {
+            background-color: var(--verde-primario);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #060b09;
+            border-top: 1px solid var(--borda);
+            padding: 3rem 2rem;
+            text-align: center;
+            color: var(--texto-mutado);
+            font-size: 0.9rem;
+        }
+
+        /* --- Responsividade --- */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 4rem 1rem;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero p {
+                margin: 0 auto 2rem auto;
+            }
+            .menu {
+                display: none; /* Simplificado para o exemplo */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                🌱 Agro<span>Forte</span>
+            </div>
+            <ul class="menu">
+                <li><a href="#plantar">Como Plantar</a></li>
+                <li><a href="#solos">Tipos de Solo</a></li>
+                <li><a href="#melhorar">Melhorar Solo</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-conteudo">
+            <span class="tag">Produção + Meio Ambiente</span>
+            <h1>O Equilíbrio Perfeito para uma <span>Colheita Forte</span></h1>
+            <p>Descubra como produzir em alta escala respeitando a natureza. Aprenda técnicas modernas de cultivo, análise de solo e recuperação sustentável.</p>
+            <a href="#plantar" class="btn">Começar a Aprender</a>
+        </div>
+        <div class="hero-imagem">
+            <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad451?auto=format&fit=crop&w=600&q=80" alt="Plantação sustentável moderna tecnológica">
+        </div>
+    </section>
+
+    <section class="secao" id="plantar">
+        <div class="secao-titulo">
+            <h2>Como Plantar com Propósito</h2>
+            <p>O sucesso da lavoura começa no planejamento correto e no respeito aos ciclos naturais.</p>
+        </div>
+
+        <div class="grid-cards">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1592417817098-8f3d6eb19675?auto=format&fit=crop&w=400&q=80" alt="Escolha de Sementes" class="card-img">
+                <div class="card-corpo">
+                    <h3>1. Escolha de Sementes</h3>
+                    <p>Utilize sementes certificadas e adaptadas ao clima da sua região para garantir alta taxa de germinação e resistência natural.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=400&q=80" alt="Espaçamento" class="card-img">
+                <div class="card-corpo">
+                    <h3>2. Espaçamento e Luz</h3>
+                    <p>Respeite a distância entre as plantas. Isso evita a competição por nutrientes e permite que a luz solar atinja todas as folhas uniformemente.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1463121088476-3ff2111653f2?auto=format&fit=crop&w=400&q=80" alt="Irrigação Eficiente" class="card-img">
+                <div class="card-corpo">
+                    <h3>3. Irrigação Inteligente</h3>
+                    <p>Prefira sistemas como gotejamento. Eles economizam água direcionando a umidade direto para as raízes, reduzindo o desperdício.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="secao" style="background-color: #0a1410;" id="solos">
+        <div class="secao-titulo">
+            <h2>Identificando o Solo Ideal</h2>
+            <p>Cada planta tem sua preferência. Conheça a terra sob os seus pés.</p>
+        </div>
+
+        <div class="grid-cards">
+            <div class="card">
+                <div class="card-corpo">
+                    <h3 style="color: #f59e0b;">Solo Arenoso</h3>
+                    <p>Aquece rapidamente e tem ótima drenagem, mas perde nutrientes com facilidade. Ideal para raízes como cenoura e mandioca se bem manejado.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-corpo">
+                    <h3 style="color: #10b981;">Solo Argiloso</h3>
+                    <p>Retém muita água e nutrientes, sendo muito fértil. Porém, compacta fácil. Excelente para culturas fortes como o milho e o café.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-corpo">
+                    <h3 style="color: #3b82f6;">Solo Humoso (Preto)</h3>
+                    <p>O solo perfeito. Rico em matéria orgânica, retém água na medida certa e é extremamente aerado. Perfeito para hortaliças em geral.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="secao" id="melhorar">
+        <div class="secao-titulo">
+            <h2>Como Fortalecer e Regenerar o Solo</h2>
+            <p>Práticas sustentáveis para dar vida longa e produtiva à sua terra sem agredir o meio ambiente.</p>
+        </div>
+
+        <div class="passos-lista">
+            <div class="passo-item">
+                <div class="passo-numero">1</div>
+                <div>
+                    <h3>Rotação de Culturas</h3>
+                    <p>Nunca plante a mesma coisa no mesmo lugar safra após safra. Alterne espécies (como soja e milho) para não esgotar nutrientes específicos do solo e quebrar o ciclo de pragas.</p>
+                </div>
+            </div>
+
+            <div class="passo-item">
+                <div class="passo-numero">2</div>
+                <div>
+                    <h3>Adubação Verde e Compostagem</h3>
+                    <p>Adicione restos de podas, esterco curtido e folhas secas de volta à terra. Plantar leguminosas ajuda a fixar nitrogênio no solo de forma 100% natural e gratuita.</p>
+                </div>
+            </div>
+
+            <div class="passo-item">
+                <div class="passo-numero">3</div>
+                <div>
+                    <h3>Plantio Direto e Cobertura Morta</h3>
+                    <p>Evite revirar a terra (arado excessivo). Mantenha o solo sempre coberto com palha seca para proteger os microrganismos bons da terra contra o sol forte e evitar a erosão.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Agro Forte & Sustentável. Desenvolvido para um futuro em equilíbrio.</p>
+    </footer>
+
+</body>
+</html>
